@@ -12,10 +12,7 @@
 
   /* ---------- Styles ---------- */
 
-  CMS.registerPreviewStyle(
-    "@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,0..1;1,9..144,400..700,100,0..1&display=swap');",
-    { raw: true },
-  );
+  CMS.registerPreviewStyle("/v2/fonts/fonts.css");
   CMS.registerPreviewStyle("/v2/style.css");
   CMS.registerPreviewStyle(
     `
@@ -309,6 +306,8 @@
         return html`<div className="benefits">${(b.cartes || []).map((c, i) => html`<div key=${i} className="benefit"><h4>${c.titre}</h4><p>${c.texte}</p></div>`)}</div>`;
       case "manuscrit":
         return html`<p className="hand" style=${{ fontSize: "2rem", marginTop: "-8px" }}>${b.texte}</p>`;
+      case "video":
+        return html`<figure className="figure-wide video"><div className="video-play"><img src=${image(getAsset, b.image)} alt="" /><span className="play"></span></div><figcaption>${b.legende ? `${b.legende} · ` : ""}Vidéo YouTube, chargée seulement si vous cliquez.</figcaption></figure>`;
       case "photo":
         return html`<figure className="figure-wide"><img src=${image(getAsset, b.photo)} alt=${b.photo_description || ""} />${b.legende ? html`<figcaption>${b.legende}</figcaption>` : null}</figure>`;
       default:
@@ -354,4 +353,19 @@
   CMS.registerPreviewTemplate("pains", Pains);
   CMS.registerPreviewTemplate("accueil", Accueil);
   CMS.registerPreviewTemplate("histoire", Histoire);
+
+  /* ---------- Confidentialité ---------- */
+
+  const Confidentialite = ({ entry }) => {
+    const c = donnees(entry);
+    return html`
+      <section className="section legal">
+        <div className="wrap">
+          <h1>${c.titre}</h1>
+          <div className="prose no-drop" dangerouslySetInnerHTML=${{ __html: md(c.texte) }}></div>
+        </div>
+      </section>
+    `;
+  };
+  CMS.registerPreviewTemplate("confidentialite", Confidentialite);
 })();

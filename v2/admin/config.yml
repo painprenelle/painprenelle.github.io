@@ -118,6 +118,8 @@ singletons:
 
       - { label: Email de contact, name: email, widget: string, type: email }
       - { label: Compte Instagram (sans @), name: instagram, widget: string }
+      - { label: Nom légal (pied de page), name: nom_legal, widget: string, hint: "Mentions légales obligatoires : nom, adresse, email et numéro d'entreprise / TVA." }
+      - { label: Numéro de TVA / d'entreprise, name: tva, widget: string, hint: "ex. BE 0734.938.316" }
       - label: Adresse
         name: adresse
         widget: object
@@ -218,6 +220,16 @@ singletons:
       - { label: Description pour Google (150 caractères environ), name: meta_description, widget: text, maxlength: 170 }
 
   # ------------------------------------------------------------------ #
+  - name: confidentialite
+    label: Confidentialité
+    icon: shield
+    file: _data/confidentialite.yml
+    preview_path: /v2/confidentialite.html
+    fields:
+      - { label: Titre, name: titre, widget: string }
+      - { label: Texte, name: texte, widget: markdown, buttons: [bold, italic, link, heading-two, bulleted-list], editor_components: [], modes: [rich_text] }
+
+  # ------------------------------------------------------------------ #
   - name: histoire
     label: Notre histoire
     icon: auto_stories
@@ -302,6 +314,14 @@ singletons:
                 summary: "{{texte}}"
                 fields:
                   - { label: Texte, name: texte, widget: string }
+              - name: video
+                label: Vidéo YouTube
+                summary: "{{titre}}"
+                fields:
+                  - { label: Adresse de la vidéo YouTube, name: youtube, widget: string, pattern: ['(youtube\.com|youtu\.be)/', "Coller l'adresse de la vidéo YouTube"] }
+                  - { label: Image affichée avant la lecture, name: image, widget: image }
+                  - { label: Titre de la vidéo, name: titre, widget: string, required: false }
+                  - { label: Légende, name: legende, widget: string, required: false }
               - name: photo
                 label: Grande photo
                 summary: "{{legende}}"

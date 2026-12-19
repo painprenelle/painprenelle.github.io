@@ -7,7 +7,7 @@
             <img src="img/favicon.png" alt="" width="64" height="64">
             <span>Painprenelle</span>
           </div>
-          <p>Pain au levain, farines bio et belges, cuit au feu de bois. Fabriqué avec le cœur et les mains à Mormont.</p>
+          <p>Un pain de qualité à base de farines bio et belges, cuit sur pierre, fabriqué avec le cœur et les mains.</p>
         </div>
         <div>
           <h4>Contact</h4>
@@ -33,8 +33,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-annee>{{ site.time | date: "%Y" }}</span> painprenelle.be</span>
-        <span>Illustration&nbsp;: aquarelle Painprenelle</span>
+        <span>© <span data-annee>{{ site.time | date: "%Y" }}</span> {{ r.nom_legal | default: "Caroline Baltus" | escape }}{% if r.tva %} · TVA {{ r.tva | escape }}{% endif %} · <a href="confidentialite.html">Confidentialité</a></span>
       </div>
     </div>
   </footer>

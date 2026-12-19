@@ -1,0 +1,35 @@
+---
+# Page générée par Jekyll à partir de _data/confidentialite.yml.
+# Le contenu se modifie depuis /v2/admin/ (Sveltia CMS).
+---
+{% assign c = site.data.confidentialite %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ c.titre | escape }} · Painprenelle</title>
+  <!-- Version de prévisualisation : retirer cette ligne lors de la mise en ligne -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f2e7">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+{% include v2/header.html page="confidentialite" %}
+
+  <main id="contenu">
+    <section class="section legal">
+      <div class="wrap">
+        <h1>{% include v2/t.html s=c.titre %}</h1>
+        <div class="prose no-drop">
+          {% include v2/md.html s=c.texte %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+{% include v2/footer.html page="confidentialite" %}
+  <script src="script.js"></script>
+</body>
+</html>

@@ -15,9 +15,7 @@
   <meta name="theme-color" content="#f8f2e7">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,0..1;1,9..144,400..700,100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -111,6 +109,14 @@
             </div>
             {%- when "manuscrit" %}
             <p class="hand" style="font-size:2rem;margin-top:-8px">{% include v2/t.html s=b.texte %}</p>
+            {%- when "video" %}
+            <figure class="figure-wide video reveal" data-video="{{ b.youtube | escape }}">
+              <button class="video-play" type="button" data-video-lancer aria-label="Lire la vidéo{% if b.titre %} « {{ b.titre | escape }} »{% endif %}">
+                <img src="{{ b.image | escape }}" alt="" loading="lazy">
+                <span class="play" aria-hidden="true"></span>
+              </button>
+              <figcaption>{% if b.legende %}{% include v2/t.html s=b.legende %} · {% endif %}Vidéo YouTube, chargée seulement si vous cliquez.</figcaption>
+            </figure>
             {%- when "photo" %}
             <figure class="figure-wide reveal">
               <img src="{{ b.photo | escape }}" alt="{{ b.photo_description | escape }}" loading="lazy">

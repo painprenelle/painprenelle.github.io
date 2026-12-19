@@ -150,6 +150,36 @@
 
   $$("[data-annee]").forEach((el) => { el.textContent = now.getFullYear(); });
 
+  /* ---------- Carte Google Maps, chargée seulement au clic ---------- */
+
+  $$("[data-carte]").forEach((box) => {
+    const btn = $("[data-carte-afficher]", box);
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = box.dataset.carte;
+      f.title = "Painprenelle sur la carte";
+      f.referrerPolicy = "no-referrer-when-downgrade";
+      box.replaceChildren(f);
+    });
+  });
+
+  /* ---------- Vidéo YouTube, chargée seulement au clic ---------- */
+
+  $$("[data-video]").forEach((box) => {
+    const btn = $("[data-video-lancer]", box);
+    const m = /(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/.exec(box.dataset.video || "");
+    if (!btn || !m) return;
+    btn.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0`;
+      f.title = btn.getAttribute("aria-label") || "Vidéo";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+    });
+  });
+
   /* ---------- Apparition au défilement ---------- */
 
   if ("IntersectionObserver" in window) {

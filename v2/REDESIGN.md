@@ -74,3 +74,10 @@ Shared Liquid pieces live in `_includes/v2/` (header, footer, icons, price forma
 **Gotchas**
 - Hours are written `16h` / `8h30`. The CMS enforces this format, because GitHub Pages' YAML parser reads an unquoted `16:00` as the number 960.
 - When v2 moves to the site root, update `/v2/` in the image paths in `_data/pains.yml` and in `media_folder` / `public_folder` / `site_url` in the CMS config.
+
+## Privacy & legal (minimal setup, no cookie banner needed)
+
+- **No third-party requests on page load.** Fonts are self-hosted in `v2/fonts/` (latin + latin-ext, 384 KB). The Google Maps map and the YouTube video (story page, `youtube-nocookie.com`) load only when the visitor clicks.
+- **Legal notice** in the footer: name and enterprise/VAT number BE 0734.938.316 (BCE: Caroline Baltus, sole proprietor, VAT-registered since 2019-10-01). Editable in *Congés & horaires*.
+- **Privacy page** `v2/confidentialite.html`, editable in the CMS (*Confidentialité*), linked from the footer and under the order form.
+- Still open: where Mobirise's form relay processes data (EU or not). If it's outside the EU, say so on the privacy page or switch to an EU form service.

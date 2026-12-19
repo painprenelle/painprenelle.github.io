@@ -17,9 +17,7 @@
   <meta property="og:image" content="https://www.painprenelle.be{{ a.photo | default: '/v2/img/petrissage.jpg' }}">
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,100,0..1;1,9..144,400..700,100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -176,9 +174,13 @@
             </li>
             {%- endfor %}
           </ul>
-          <div class="map reveal">
-            <iframe title="Painprenelle sur la carte, Rue Haute 5/A à Mormont" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d238.53733348731805!2d5.5934497083522015!3d50.324154985829935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c045a7d1c30b1d%3A0xa40ff7f98b440d24!2sPainprenelle!5e0!3m2!1sfr!2sbe!4v1635881928839!5m2!1sfr!2sbe"></iframe>
+          <div class="map reveal" data-carte="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d238.53733348731805!2d5.5934497083522015!3d50.324154985829935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c045a7d1c30b1d%3A0xa40ff7f98b440d24!2sPainprenelle!5e0!3m2!1sfr!2sbe!4v1635881928839!5m2!1sfr!2sbe">
+            <div class="map-consent">
+              <p><strong>Painprenelle</strong><br>{{ r.adresse.rue | escape }}, {{ r.adresse.localite | escape }}</p>
+              <button class="btn btn--small" type="button" data-carte-afficher>Afficher la carte</button>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Painprenelle%2C%20Rue%20Haute%205A%2C%206997%20Erez%C3%A9e" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+              <small>La carte est fournie par Google, qui peut déposer des cookies.</small>
+            </div>
           </div>
         </div>
       </div>
@@ -249,6 +251,7 @@
               <textarea name="message" data-form-field="Message" id="message-form1-7" rows="5"></textarea>
             </div>
             <button type="submit" class="btn">Commander</button>
+            <p class="form-note">Vos coordonnées servent uniquement à préparer votre commande. <a href="confidentialite.html">Confidentialité</a></p>
           </form>
         </div>
       </div>

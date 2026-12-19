@@ -7,19 +7,19 @@ pains_intro: "Farines bio et belges, levain naturel, cuisson sur pierre. Deux fo
 pains_encart_accroche: "Il y a bien sûr toujours du pain en plus !"
 pains_encart_titre: "Commander, c'est limiter le gaspillage."
 pains_encart_texte: "Réservez vos pains au moins 24h à l'avance pour le vendredi ou le samedi : ils vous attendent au comptoir, au marché ou dans l'un des dépôts."
-citation: "Je rêve que mon pain nourrisse les liens entre les habitants, comme tout petit commerce de village le faisait encore il n'y a pas si longtemps…"
+citation: "Installée dans le beau village de Mormont depuis peu, je rêve que mon pain nourrisse les liens entre ses habitants, comme tout petit commerce de village le faisait encore il n'y a pas si longtemps…"
 citation_auteur: "Caroline, votre boulangère"
-histoire_resume: "Boulangère depuis 2015, formée par la pratique et la parlotte auprès de boulangers et de boulangères dont elle appréciait le pain et les qualités humaines. Farines moulues sur meule de pierre, levain nourri chaque jour, four chauffé au bois : découvrez comment naît votre pain."
+histoire_resume: "Boulangère depuis 2015, je me suis formée par la pratique et la parlotte auprès de boulangers et de boulangères dont j'appréciais le pain et les qualités humaines."
 commande_exemple: "1 Doré de froment à la levure 900 g, 2 Multicéréales 600 g"
 commande_intro: "Soit par mail via le formulaire ci-contre en précisant bien votre nom, prénom et les pains souhaités."
-meta_description: "Pain au levain bio, farines belges moulues sur pierre, cuit au feu de bois. Boulangerie artisanale de Caroline Baltus à Mormont (Erezée). Commandes pour le vendredi et le samedi."
+meta_description: "Pain au levain bio, farines belges moulues sur pierre, four chauffé au bois. Boulangerie artisanale de Caroline Baltus à Mormont (Erezée). Commandes pour le vendredi et le samedi."
 photo: "/v2/img/caroline.jpg"
 photo_description: "Caroline, la boulangère, tient un pâton fraîchement façonné sur son plan de travail fariné"
 valeurs:
   - { titre: "Farines bio & belges", texte: "Céréales de cultures régionales", icone: "epi" }
   - { titre: "Moulues sur pierre", texte: "Moulin de type Astrié", icone: "meule" }
   - { titre: "Levain naturel", texte: "Fermentation lente", icone: "levain" }
-  - { titre: "Cuit au feu de bois", texte: "Sur sole en pierre", icone: "feu" }
+  - { titre: "Four chauffé au bois", texte: "Cuisson sur la pierre", icone: "feu" }
 infos_pratiques:
   - icone: "horloge"
     texte: "**Commandes 24h à l'avance**, afin de limiter le gaspillage alimentaire."

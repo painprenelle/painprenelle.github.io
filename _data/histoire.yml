@@ -1,5 +1,5 @@
 # Modifié via l'administration du site : https://www.painprenelle.be/v2/admin/
-meta_description: "Caroline, boulangère depuis 2015 à Mormont : céréales bio régionales, farines moulues sur meule de pierre, levain naturel et cuisson au feu de bois."
+meta_description: "Caroline, boulangère depuis 2015 à Mormont : céréales bio régionales, farines moulues sur meule de pierre, levain naturel et four chauffé au bois."
 sur_titre: "Notre histoire"
 titre: "Du grain au pain, avec le cœur et les mains."
 intro: "Les céréales, les farines, le levain, la cuisson : tout ce qui fait le goût du pain Painprenelle."
@@ -20,6 +20,10 @@ chapitres:
           Installée dans le beau village de Mormont depuis peu, je rêve que mon pain nourrisse les liens entre ses habitants, comme tout petit commerce de village le faisait encore il n'y a pas si longtemps…
         portrait: "/v2/img/caroline.jpg"
         portrait_description: "Caroline tient un pâton dans ses mains farinées"
+      - type: video
+        youtube: "https://www.youtube.com/watch?v=2kOsWHpJuRI"
+        image: "/v2/img/video-caroline.jpg"
+        titre: "Caroline Baltus"
   - titre: "Pourquoi le pain ?"
     ancre: "pourquoi"
     blocs:
@@ -29,7 +33,7 @@ chapitres:
 
           Le pain a toujours été la base de l'alimentation humaine. Il est le symbole de la vie, dans la religion comme dans la vie païenne. Il est rare, celui qui vit sans pain.
 
-          Les nutritionnistes ont pour leur part également confirmé l'importance de cet aliment. Car dans le pain, on trouve de tout :
+          Les nutritionnistes ont pour leur part également confirmé l'importance de cet aliment. Car dans le pain, on trouve de tout : des protéines végétales (12 %), des glucides complexes à dégradation lente (70 %), des fibres, des lipides en très faible quantité (2 %) mais de bonne qualité, ainsi qu'une quantité non négligeable de minéraux, de vitamines et d'oligo-éléments.
       - type: chiffres
         chiffres:
           - { valeur: 12, texte: "de protéines végétales" }
@@ -37,8 +41,6 @@ chapitres:
           - { valeur: 2, texte: "de lipides, en très faible quantité mais de bonne qualité" }
       - type: texte
         texte: |-
-          … ainsi que des fibres et une quantité non négligeable de minéraux, de vitamines et d'oligo-éléments.
-
           Ces trois derniers éléments, si importants pour notre métabolisme, sont d'autant plus présents dans le pain que la farine est de qualité et moulue sur pierre, et que les méthodes de panification permettent une fermentation lente de la pâte… comme c'est le cas pour le pain au levain !
   - titre: "Les céréales"
     ancre: "cereales"
@@ -55,7 +57,6 @@ chapitres:
       - type: photo
         photo: "/v2/img/farine.jpg"
         photo_description: "Une main plongée dans un sac de farine complète"
-        legende: "Farine bio moulue sur pierre, encore riche de son germe et de son enveloppe."
   - titre: "Les farines"
     ancre: "farines"
     blocs:
@@ -68,7 +69,7 @@ chapitres:
         ouvrage: "Faire notre pain. Pourquoi ? Comment ?"
       - type: texte
         texte: |-
-          Ce procédé est le seul qui permette la conservation de l'intégralité des éléments du grain dans la mouture finale : l'amande (qui donne la farine), mais aussi et surtout le germe du grain de blé et son enveloppe (constituant l'assise protéique), embryon de vie contenant les éléments essentiels à notre santé (fibres, vitamines et minéraux). Cette méthode libère toutes les enzymes qui permettront de dégrader les différentes matières de la farine pour les rendre plus digestes.
+          Ce procédé est le seul qui permette la conservation de l'intégralité des éléments du grain dans la mouture finale dont l'amande (qui donne la farine) mais aussi et surtout le germe du grain de blé et son enveloppe (constituant l'assise protéique), embryon de vie contenant les éléments essentiels à notre santé (fibres, vitamines et minéraux). Cette méthode libère toutes les enzymes qui permettront de dégrader les différentes matières de la farine pour les rendre plus digestes.
       - type: comparaison
         gauche_titre: "Meule de pierre"
         gauche_points:
@@ -84,7 +85,7 @@ chapitres:
           - "Plus rapide et plus rentable pour le meunier"
       - type: texte
         texte: |-
-          La technique classique moderne utilisée dans l'industrie du pain est celle de la mouture sur cylindre. Elle consiste à faire passer les grains entre des cylindres métalliques tournant à grande vitesse. Le problème principal de cette méthode est que le grain est écrasé et que la chaleur dégagée par le frottement ainsi produit dégrade totalement le germe et son assise. On obtient comme produit fini une farine blanche qui, dans le cas où l'on voudrait obtenir une farine complète, est reconstituée en ajoutant tout ou une partie des issues : germes et enveloppes du blé. Cette méthode, majoritairement utilisée aujourd'hui, a pour avantages d'être plus rapide et donc plus rentable pour le meunier, et de produire une farine plus facile à travailler pour le boulanger. La mouture sur meule de pierre ne produit, elle, que 50 kg de farine par heure.
+          Par comparaison, la technique classique moderne utilisée dans l'industrie du pain est celle de la mouture sur cylindre. Elle consiste à faire passer les grains entre des cylindres métalliques tournant à grande vitesse. Le problème principal de cette méthode est que le grain est écrasé et que la chaleur dégagée par le frottement ainsi produit dégrade totalement le germe et son assise. On obtient comme produit fini une farine blanche qui, dans le cas où l'on voudrait obtenir une farine complète, est reconstituée en ajoutant tout ou une partie des issues : germes et enveloppes du blé. Cette méthode, majoritairement utilisée aujourd'hui, a pour avantages d'être plus rapide et donc plus rentable pour le meunier, et de produire une farine plus facile à travailler pour le boulanger. La mouture sur meule de pierre ne produit, elle, que 50 kg de farine par heure.
   - titre: "Le levain"
     ancre: "levain"
     blocs:
@@ -106,9 +107,9 @@ chapitres:
           - titre: "C'est un pain rassasiant."
             texte: "Frais en bouche, ce pain a également une mie plus dense."
           - titre: "C'est un pain nourrissant !"
-            texte: "La longue fermentation qu'il requiert permet la libération de tous les nutriments contenus dans le grain et essentiels à notre corps."
-          - titre: "C'est le champion de la conservation."
-            texte: "Les molécules acides présentes dans la flore du levain éliminent les bactéries néfastes (comme pour la choucroute !), retardant ainsi le rassissement du pain. Le levain, ainsi que la méthode de cuisson, favorise aussi la formation d'une croûte épaisse qui protège la mie du dessèchement."
+            texte: "Nous avons vu plus haut que la longue fermentation qu'il requiert permet la libération de tous les nutriments contenus dans le grain et essentiels à notre corps."
+          - titre: "C'est le champion de la longue durée !"
+            texte: "Les molécules acides présentes dans la flore du levain jouent un rôle essentiel dans sa conservation en éliminant toutes les bactéries néfastes (comme pour la choucroute !), retardant ainsi le rassissement du pain. D'autre part, le levain (ainsi que la méthode de cuisson) favorise la formation d'une croûte épaisse qui va également protéger la mie du dessèchement."
   - titre: "La cuisson"
     ancre: "cuisson"
     blocs:
@@ -116,7 +117,7 @@ chapitres:
         texte: "Ici, le four chauffe au bois !"
       - type: texte
         texte: |-
-          Je ne dispose malheureusement pas d'un four maçonné en pierres, comme à l'ancienne, qui permette de faire une véritable cuisson au bois, lorsque le feu se fait à l'intérieur même du four.
+          Je ne dispose malheureusement pas d'un four maçonné en pierres, comme à l'ancienne, qui me permette de faire une véritable cuisson au bois, lorsque le feu se fait à l'intérieur même du four.
 
           Pour des raisons économiques et pratiques, mon choix s'est porté vers un modèle de four à chauffe indirecte, le feu se faisant en dessous de la sole en pierre du four.
 
