@@ -1,1 +1,1 @@
-{{ include.s | escape | replace: ' !', '&nbsp;!' | replace: ' ?', '&nbsp;?' | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' }}
+{{ include.s | escape | replace: ' !', '&nbsp;!' | replace: ' ?', '&nbsp;?' | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' | replace: ' €', '&nbsp;€' }}

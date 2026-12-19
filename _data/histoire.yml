@@ -1,0 +1,130 @@
+# Modifié via l'administration du site : https://www.painprenelle.be/v2/admin/
+meta_description: "Caroline, boulangère depuis 2015 à Mormont : céréales bio régionales, farines moulues sur meule de pierre, levain naturel et cuisson au feu de bois."
+sur_titre: "Notre histoire"
+titre: "Du grain au pain, avec le cœur et les mains."
+intro: "Les céréales, les farines, le levain, la cuisson : tout ce qui fait le goût du pain Painprenelle."
+photo: "/v2/img/petrissage.jpg"
+photo_description: "Les mains de Caroline pétrissent la pâte sur un plan de travail fariné"
+chapitres:
+  - titre: "Qui est Painprenelle ?"
+    ancre: "qui"
+    blocs:
+      - type: texte
+        texte: |-
+          Chez Painprenelle, c'est la boulangère elle-même qui vous accueille ! La boulangère, c'est Caroline, 35 ans et maman le reste du temps.
+
+          Après une brève formation en agriculture et une profonde prise de conscience des enjeux actuels, il me semblait vital de me diriger vers la production de biens essentiels… Et puis, je suis tombée amoureuse du pain !
+
+          Boulangère depuis 2015, je me suis formée par la pratique et la parlotte auprès de boulangers et de boulangères dont j'appréciais le pain et les qualités humaines.
+
+          Installée dans le beau village de Mormont depuis peu, je rêve que mon pain nourrisse les liens entre ses habitants, comme tout petit commerce de village le faisait encore il n'y a pas si longtemps…
+        portrait: "/v2/img/caroline.jpg"
+        portrait_description: "Caroline tient un pâton dans ses mains farinées"
+  - titre: "Pourquoi le pain ?"
+    ancre: "pourquoi"
+    blocs:
+      - type: texte
+        texte: |-
+          Pour sa simplicité, sa beauté, sa symbolique dans la vie des êtres humains ; parce que faire du pain me nourrit le corps, le cœur et l'esprit !
+
+          Le pain a toujours été la base de l'alimentation humaine. Il est le symbole de la vie, dans la religion comme dans la vie païenne. Il est rare, celui qui vit sans pain.
+
+          Les nutritionnistes ont pour leur part également confirmé l'importance de cet aliment. Car dans le pain, on trouve de tout :
+      - type: chiffres
+        chiffres:
+          - { valeur: 12, texte: "de protéines végétales" }
+          - { valeur: 70, texte: "de glucides complexes à dégradation lente" }
+          - { valeur: 2, texte: "de lipides, en très faible quantité mais de bonne qualité" }
+      - type: texte
+        texte: |-
+          … ainsi que des fibres et une quantité non négligeable de minéraux, de vitamines et d'oligo-éléments.
+
+          Ces trois derniers éléments, si importants pour notre métabolisme, sont d'autant plus présents dans le pain que la farine est de qualité et moulue sur pierre, et que les méthodes de panification permettent une fermentation lente de la pâte… comme c'est le cas pour le pain au levain !
+  - titre: "Les céréales"
+    ancre: "cereales"
+    blocs:
+      - type: texte
+        texte: |-
+          La qualité des céréales à l'origine des farines utilisées pour fabriquer le pain est également un élément essentiel pour garantir la qualité nutritionnelle de ce dernier.
+
+          Il va de soi que la qualité biologique des blés utilisés est un premier critère d'appréciation puisque, outre les résidus éventuels de pesticides sur les blés conventionnels, ceux-ci contiennent également une plus faible teneur en acides aminés essentiels due aux apports fractionnés et tardifs d'azote dans l'agriculture conventionnelle.
+
+          Un second critère d'appréciation concerne le choix des variétés de blés. Celui-ci met souvent en balance les qualités technologiques d'une variété (c'est-à-dire sa facilité au travail) et ses qualités nutritionnelles (bon équilibre en acides aminés essentiels) et gustatives. De nombreux autres critères rentrent évidemment en compte.
+
+          **Les céréales utilisées proviendront toujours de cultures biologiques régionales**, plus ou moins locales en fonction des capacités d'approvisionnement des moulins concernés.
+      - type: photo
+        photo: "/v2/img/farine.jpg"
+        photo_description: "Une main plongée dans un sac de farine complète"
+        legende: "Farine bio moulue sur pierre, encore riche de son germe et de son enveloppe."
+  - titre: "Les farines"
+    ancre: "farines"
+    blocs:
+      - type: texte
+        texte: |-
+          La qualité du pain dépend, pour beaucoup, de la qualité des farines dont il est issu. Ici, les farines utilisées sont obtenues par mouture sur meule de pierre avec un moulin de type « Astrié ». Cette technique ancestrale consiste à broyer les grains entre deux énormes pierres striées, dont une est fixe et l'autre tournante.
+      - type: citation
+        texte: "Notre moulin est constitué d'une meule inférieure fixe (dormante) et d'une meule supérieure tournante, qui est percée d'un trou en son milieu, et au travers duquel arrive le grain. La rotation de la meule amène, progressivement, le grain du centre vers la périphérie en l'écrasant peu à peu avant que les surfaces, de plus en plus rapprochées et douces, ne conduisent au glissement et à l'évacuation des enveloppes non brisées. Au cours de la même opération, toutes les substances libérées sont intimement mélangées, y compris le germe, malgré sa consistance légèrement grasse et tenace."
+        auteur: "André Astrié"
+        ouvrage: "Faire notre pain. Pourquoi ? Comment ?"
+      - type: texte
+        texte: |-
+          Ce procédé est le seul qui permette la conservation de l'intégralité des éléments du grain dans la mouture finale : l'amande (qui donne la farine), mais aussi et surtout le germe du grain de blé et son enveloppe (constituant l'assise protéique), embryon de vie contenant les éléments essentiels à notre santé (fibres, vitamines et minéraux). Cette méthode libère toutes les enzymes qui permettront de dégrader les différentes matières de la farine pour les rendre plus digestes.
+      - type: comparaison
+        gauche_titre: "Meule de pierre"
+        gauche_points:
+          - "Le grain est broyé lentement entre deux pierres"
+          - "Le germe et l'enveloppe sont conservés"
+          - "Fibres, vitamines, minéraux et enzymes préservés"
+        gauche_chiffre: "50 kg / heure"
+        droite_titre: "Cylindres métalliques"
+        droite_points:
+          - "Le grain est écrasé à grande vitesse"
+          - "La chaleur du frottement dégrade le germe et son assise"
+          - "Farine blanche, « complète » seulement par ajout des issues"
+          - "Plus rapide et plus rentable pour le meunier"
+      - type: texte
+        texte: |-
+          La technique classique moderne utilisée dans l'industrie du pain est celle de la mouture sur cylindre. Elle consiste à faire passer les grains entre des cylindres métalliques tournant à grande vitesse. Le problème principal de cette méthode est que le grain est écrasé et que la chaleur dégagée par le frottement ainsi produit dégrade totalement le germe et son assise. On obtient comme produit fini une farine blanche qui, dans le cas où l'on voudrait obtenir une farine complète, est reconstituée en ajoutant tout ou une partie des issues : germes et enveloppes du blé. Cette méthode, majoritairement utilisée aujourd'hui, a pour avantages d'être plus rapide et donc plus rentable pour le meunier, et de produire une farine plus facile à travailler pour le boulanger. La mouture sur meule de pierre ne produit, elle, que 50 kg de farine par heure.
+  - titre: "Le levain"
+    ancre: "levain"
+    blocs:
+      - type: texte
+        texte: |-
+          Le levain, source de ferments naturels, est fait d'un simple mélange de farine et d'eau, mis à fermenter pendant plusieurs jours.
+
+          Au fil du temps, grâce à l'apport quotidien d'eau et de farine, la flore microbienne du levain se multiplie sous forme de levures et de bactéries, libérant déjà différents nutriments et formant les arômes qui donneront au pain sa saveur unique.
+
+          C'est ce levain, incorporé à la pâte, qui permet de faire pousser celle-ci… plus besoin de levure de boulangerie ! Les levures et bactéries, naturellement présentes dans la farine et l'air de l'atelier, vont déclencher une fermentation et transformer les sucres et l'oxygène en gaz carbonique et en alcool, provoquant ainsi la levée de la pâte.
+
+          C'est la même souche, nourrie quotidiennement, qui sert à la fabrication de tous les pains.
+      - type: intertitre
+        texte: "Mais qu'apporte le levain au pain ?"
+      - type: cartes
+        cartes:
+          - titre: "C'est un pain qui a du goût !"
+            texte: "Sur le plan gustatif, d'abord, il apporte cette palette d'arômes que seul ce type de fermentation longue permet de libérer. Sa petite touche acidulée mais non agressive en fait sa marque typique, bien loin du cliché du pain sûr et aigrelet souvent véhiculé !"
+          - titre: "C'est un pain rassasiant."
+            texte: "Frais en bouche, ce pain a également une mie plus dense."
+          - titre: "C'est un pain nourrissant !"
+            texte: "La longue fermentation qu'il requiert permet la libération de tous les nutriments contenus dans le grain et essentiels à notre corps."
+          - titre: "C'est le champion de la conservation."
+            texte: "Les molécules acides présentes dans la flore du levain éliminent les bactéries néfastes (comme pour la choucroute !), retardant ainsi le rassissement du pain. Le levain, ainsi que la méthode de cuisson, favorise aussi la formation d'une croûte épaisse qui protège la mie du dessèchement."
+  - titre: "La cuisson"
+    ancre: "cuisson"
+    blocs:
+      - type: manuscrit
+        texte: "Ici, le four chauffe au bois !"
+      - type: texte
+        texte: |-
+          Je ne dispose malheureusement pas d'un four maçonné en pierres, comme à l'ancienne, qui permette de faire une véritable cuisson au bois, lorsque le feu se fait à l'intérieur même du four.
+
+          Pour des raisons économiques et pratiques, mon choix s'est porté vers un modèle de four à chauffe indirecte, le feu se faisant en dessous de la sole en pierre du four.
+
+          Cela permet néanmoins une cuisson par transmission de la chaleur du feu à la pierre et de la pierre au pain, permettant à ce dernier de développer une croûte et une saveur uniques.
+      - type: photo
+        photo: "/v2/img/feu.jpg"
+        photo_description: "Les bûches flambent dans le foyer, sous la sole du four"
+        legende: "Le feu se fait sous la sole en pierre : la chaleur passe du feu à la pierre, puis de la pierre au pain."
+appel_sur_titre: "À vous de goûter"
+appel_titre: "Le meilleur moyen de comprendre, c'est d'y goûter."
+appel_texte: "Commandez 24h à l'avance pour le vendredi ou le samedi."

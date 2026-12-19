@@ -48,14 +48,22 @@ v2 is edited through [Sveltia CMS](https://sveltiacms.app/) at `/v2/admin/`. Not
 GitHub Pages already runs Jekyll on this repo. Each time Caroline clicks **Save**, the CMS commits a YAML file to `master`,
 and the site updates 1–2 minutes later.
 
-| What | File | Used by |
+| CMS page | File | Used by |
 |---|---|---|
-| Congés, horaires, dépôts, contact | `_data/reglages.yml` | Hours cards, footer, holiday banner, open/closed status (injected into `window.REGLAGES` for `script.js`), schema.org |
-| Pains & prix | `_data/pains.yml` | "Nos pains" cards (order, photo, label, sizes, prices, hide temporarily) |
-| Textes de l'accueil | `_data/accueil.yml` | Hero, bread-section texts, quote, story summary, order intro |
-| Shared header/footer | `_includes/v2/*.html` | Both pages |
+| Congés & horaires | `_data/reglages.yml` | Hours cards, footer, holiday banner, open/closed status (injected into `window.REGLAGES` for `script.js`), schema.org |
+| Nos pains & prix | `_data/pains.yml` | "Nos pains" cards (order, photo, label, sizes, prices, hide temporarily) |
+| Page d'accueil | `_data/accueil.yml` | Hero and photo, values strip, bread-section texts, practical info (Markdown), quote and photos, order intro and example, Google description |
+| Notre histoire | `_data/histoire.yml` | The whole story page: hero, then chapters made of blocks (text with optional portrait, % figures, quote, 2-column comparison, subheading, benefit cards, handwritten line, wide photo). Chapters are numbered automatically and listed in the table of contents. |
 
-CMS config: `v2/admin/config.yml`. Uploaded photos go to `v2/img/uploads/`. The "Notre histoire" page text is still edited in the HTML.
+Shared Liquid pieces live in `_includes/v2/` (header, footer, icons, price formatting, French non-breaking spaces).
+
+**CMS features used** (`v2/admin/config.yml`, `v2/admin/preview.js`)
+- *Singletons*: the four pages open directly from the sidebar.
+- *Live previews* styled with the site's own `style.css`. They also check content as you type: holiday end date before start date or already past, empty banner message, badly written hours, breads with no photo or a 0 € price, duplicate chapter anchors. Hidden breads show as greyed out.
+- *Typed blocks* (list `types`) for the story chapters, *Markdown* fields with a reduced toolbar, list summaries, collapsed lists, input patterns and limits.
+- *Image optimization*: uploads are converted to WebP and resized to at most 1600 px.
+- *View on Live Site* links (`preview_path`) from each page.
+- The editorial workflow (drafts in pull requests) is **not** enabled. It needs a token with Pull requests permission, GitHub won't let you approve your own pull request, and GitHub Pages doesn't build per-PR previews, so for a single editor it only adds steps.
 
 **Signing in.** Caroline needs a GitHub account with write access to `painprenelle/painprenelle.github.io`.
 - *Simplest (works now):* on the admin page, click **Sign In with Token**, follow the link to create a GitHub token

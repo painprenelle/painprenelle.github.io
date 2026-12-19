@@ -1,0 +1,1 @@
+{% capture _md %}{{ include.s | markdownify }}{% endcapture %}{% if include.inline %}{% assign _md = _md | strip | remove_first: '<p>' | remove_last: '</p>' %}{% endif %}{{ _md | replace: ' !', '&nbsp;!' | replace: ' ?', '&nbsp;?' | replace: ' :', '&nbsp;:' | replace: ' ;', '&nbsp;;' | replace: '« ', '«&nbsp;' | replace: ' »', '&nbsp;»' }}
