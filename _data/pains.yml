@@ -1,0 +1,65 @@
+# Modifié via l'administration du site : https://www.painprenelle.be/v2/admin/
+liste:
+  - nom: "Le Doré de Froment"
+    precision: "au levain"
+    ingredients: "Farine bio de froment T70, levain naturel, eau, sel."
+    photo: "/v2/img/p-levain.jpg"
+    photo_description: "Le Doré de froment au levain"
+    etiquette: "Au levain"
+    etiquette_couleur: "vert"
+    formats:
+      - { libelle: "600 g", prix: 3 }
+      - { libelle: "900 g", prix: 4.5 }
+  - nom: "Le Doré de Froment"
+    precision: "à la levure"
+    ingredients: "Farine bio de froment T70, levure, eau, sel."
+    photo: "/v2/img/p-levure.jpg"
+    photo_description: "Le Doré de froment à la levure"
+    formats:
+      - { libelle: "600 g", prix: 3 }
+      - { libelle: "900 g", prix: 4.5 }
+  - nom: "Le Demi-Gris d'Épeautre"
+    ingredients: "Farine bio d'épeautre T80, levain naturel, eau, sel."
+    photo: "/v2/img/p-epeautre.jpg"
+    photo_description: "Le Demi-gris d'épeautre"
+    etiquette: "Au levain"
+    etiquette_couleur: "vert"
+    formats:
+      - { libelle: "600 g", prix: 3.5 }
+      - { libelle: "900 g", prix: 5 }
+  - nom: "Le Gris de Seigle"
+    ingredients: "Farine bio de seigle T80, levain naturel, eau, sel."
+    photo: "/v2/img/p-seigle.jpg"
+    photo_description: "Le Gris de seigle"
+    etiquette: "Au levain"
+    etiquette_couleur: "vert"
+    formats:
+      - { libelle: "600 g", prix: 3.5 }
+      - { libelle: "900 g", prix: 5 }
+  - nom: "Le Multicéréales"
+    ingredients: "Farine bio de froment T80, farine bio d'épeautre T80, graines de lin et de tournesol, levain naturel, eau, sel."
+    photo: "/v2/img/p-multi.jpg"
+    photo_description: "Le Multicéréales"
+    etiquette: "Au levain"
+    etiquette_couleur: "vert"
+    formats:
+      - { libelle: "600 g", prix: 4 }
+      - { libelle: "900 g", prix: 5.5 }
+  - nom: "Le Seigle Gourmand"
+    ingredients: "Farine bio de seigle T80, noix et fruits secs, levain naturel, eau, sel."
+    photo: "/v2/img/p-gourmand.jpg"
+    photo_description: "Le Seigle gourmand aux noix et fruits secs"
+    etiquette: "Noix & fruits secs"
+    etiquette_couleur: "ble"
+    formats:
+      - { libelle: "600 g", prix: 6.5 }
+      - { libelle: "900 g", prix: 9.5 }
+  - nom: "Les Brioches"
+    ingredients: "Farine bio de froment T60, levure, eau, sel, beurre, lait, sucre, œufs."
+    photo: "/v2/img/brioches.jpg"
+    photo_description: "Des brioches dorées sur le plan de travail"
+    photo_cadrage: "bas"
+    etiquette: "Samedi matin uniquement"
+    etiquette_couleur: "ble"
+    formats:
+      - { libelle: "La pièce", prix: 1.5 }

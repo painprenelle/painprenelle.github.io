@@ -1,0 +1,1 @@
+{% assign _c = include.prix | times: 100 | round %}{% assign _e = _c | divided_by: 100 | floor %}{% assign _r = _c | modulo: 100 %}{% if _r == 0 %}{{ _e }}{% else %}{{ _e }},{{ _r | prepend: "0" | slice: -2, 2 }}{% endif %}&nbsp;€

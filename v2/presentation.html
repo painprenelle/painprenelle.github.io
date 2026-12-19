@@ -1,3 +1,6 @@
+---
+# Page générée par Jekyll ; en-tête et pied de page dans _includes/v2/.
+---
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -17,28 +20,7 @@
 </head>
 <body>
 
-  <a class="sr-only" href="#contenu">Aller au contenu</a>
-
-  <div class="announce" data-annonce hidden role="status"></div>
-
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Painprenelle, accueil">
-        <img src="img/favicon.png" alt="" width="44" height="44">
-        <span>Painprenelle</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="index.html#pains">Nos pains</a>
-        <a href="index.html#horaires">Horaires & retrait</a>
-        <a href="presentation.html" aria-current="page">Notre histoire</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn--small" href="index.html#commander">Commander</a>
-      </nav>
-    </div>
-  </header>
+{% include v2/header.html page="histoire" %}
 
   <main id="contenu">
 
@@ -220,45 +202,7 @@
 
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">
-            <img src="img/favicon.png" alt="" width="64" height="64">
-            <span>Painprenelle</span>
-          </div>
-          <p>Pain au levain, farines bio et belges, cuit au feu de bois. Fabriqué avec le cœur et les mains à Mormont.</p>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li>Caroline Baltus</li>
-            <li><a href="mailto:info@painprenelle.be">info@painprenelle.be</a></li>
-            <li><a class="social" href="https://www.instagram.com/painprenelle.be/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-              @painprenelle.be</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Adresse</h4>
-          <address>Rue Haute 5/A<br>6997 Mormont (Erezée)<br>Belgique</address>
-        </div>
-        <div>
-          <h4>Horaires</h4>
-          <ul>
-            <li>Vendredi · 16h–20h</li>
-            <li>Samedi · matin</li>
-            <li><a href="index.html#horaires">Détails &amp; dépôts</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-annee>2026</span> painprenelle.be</span>
-        <span>Illustration&nbsp;: aquarelle Painprenelle</span>
-      </div>
-    </div>
-  </footer>
+{% include v2/footer.html page="histoire" %}
 
   <script src="script.js"></script>
 </body>

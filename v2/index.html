@@ -1,4 +1,8 @@
-<!DOCTYPE html>
+---
+# Page générée par Jekyll (GitHub Pages) à partir de _data/*.yml.
+# Le contenu se modifie depuis /v2/admin/ (Sveltia CMS).
+---
+{% assign r = site.data.reglages %}{% assign a = site.data.accueil %}<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
@@ -23,47 +27,26 @@
     "@type": "Bakery",
     "name": "Painprenelle",
     "image": "https://painprenelle.be/v2/img/petrissage.jpg",
-    "email": "info@painprenelle.be",
+    "email": {{ r.email | jsonify }},
     "url": "https://painprenelle.be/",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Rue Haute 5/A",
+      "streetAddress": {{ r.adresse.rue | jsonify }},
       "postalCode": "6997",
       "addressLocality": "Mormont (Erezée)",
       "addressCountry": "BE"
     },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "16:00", "closes": "20:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:30", "closes": "13:00" }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "{% include v2/heure24.html h=r.vendredi.debut %}", "closes": "{% include v2/heure24.html h=r.vendredi.fin %}" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "{% include v2/heure24.html h=r.samedi_atelier.debut %}", "closes": "{% include v2/heure24.html h=r.samedi_marche.fin %}" }
     ],
-    "sameAs": ["https://www.instagram.com/painprenelle.be/"]
+    "sameAs": ["https://www.instagram.com/{{ r.instagram }}/"]
   }
   </script>
 </head>
 <body>
 
-  <a class="sr-only" href="#contenu">Aller au contenu</a>
-
-  <div class="announce" data-annonce hidden role="status"></div>
-
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Painprenelle, accueil">
-        <img src="img/favicon.png" alt="" width="44" height="44">
-        <span>Painprenelle</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="#pains">Nos pains</a>
-        <a href="#horaires">Horaires & retrait</a>
-        <a href="presentation.html">Notre histoire</a>
-        <a href="#contact">Contact</a>
-        <a class="btn btn--small" href="#commander">Commander</a>
-      </nav>
-    </div>
-  </header>
+{% include v2/header.html page="accueil" %}
 
   <main id="contenu">
 
@@ -71,9 +54,9 @@
     <section class="hero">
       <div class="wrap">
         <div class="reveal">
-          <span class="eyebrow">Boulangerie artisanale · Mormont (Erezée)</span>
-          <h1>Du pain au levain, <em>fait main</em>, cuit sur la pierre.</h1>
-          <p class="lead">Un pain de qualité à base de farines bio et belges, cuit sur pierre, fabriqué avec le cœur et les mains, sans engins ni poudre de perlinpinpin&nbsp;!</p>
+          <span class="eyebrow">{% include v2/t.html s=a.sur_titre %}</span>
+          <h1>{{ a.titre | markdownify | remove: '<p>' | remove: '</p>' | strip | replace: ' !', '&nbsp;!' | replace: ' ?', '&nbsp;?' }}</h1>
+          <p class="lead">{% include v2/t.html s=a.intro %}</p>
           <div class="hero-actions">
             <a class="btn" href="#commander">
               Commander mon pain
@@ -81,14 +64,14 @@
             </a>
             <a class="btn btn--ghost" href="#pains">Voir les pains</a>
           </div>
-          <span class="status" data-statut><span class="dot"></span><span class="txt">Vendredi 16h–20h · Samedi matin</span></span>
+          <span class="status" data-statut><span class="dot"></span><span class="txt">Vendredi {{ r.vendredi.debut }}–{{ r.vendredi.fin }} · Samedi matin</span></span>
         </div>
         <div class="hero-media reveal">
           <div class="photo">
             <img src="img/caroline.jpg" alt="Caroline, la boulangère, tient un pâton fraîchement façonné sur son plan de travail fariné" width="1000" height="1500" fetchpriority="high">
           </div>
           <div class="sticker" role="img" aria-label="Aquarelle Painprenelle : une miche entourée de feuilles de pimprenelle"></div>
-          <div class="note">bio &amp; belge&nbsp;!</div>
+          {% if a.note_photo %}<div class="note">{% include v2/t.html s=a.note_photo %}</div>{% endif %}
         </div>
       </div>
     </section>
@@ -125,97 +108,29 @@
             <span class="eyebrow">La boulangerie</span>
             <h2>Nos pains</h2>
           </div>
-          <p class="muted">Farines bio et belges, levain naturel, cuisson sur pierre. Deux formats pour la plupart des pains&nbsp;: 600&nbsp;g et 900&nbsp;g.</p>
+          <p class="muted">{% include v2/t.html s=a.pains_intro %}</p>
         </div>
 
         <div class="breads">
+          {%- for p in site.data.pains.liste %}{% if p.masquer %}{% continue %}{% endif %}
           <article class="bread reveal">
-            <figure><img src="img/p-levain.jpg" alt="Le Doré de froment au levain" loading="lazy" width="310" height="207"><span class="tag">Au levain</span></figure>
+            <figure><img src="{{ p.photo | escape }}" alt="{{ p.photo_description | default: p.nom | escape }}" loading="lazy" width="310" height="207"{% if p.photo_cadrage == "haut" %} style="object-position:50% 25%"{% elsif p.photo_cadrage == "bas" %} style="object-position:50% 70%"{% endif %}>{% if p.etiquette %}<span class="tag{% if p.etiquette_couleur == "ble" %} tag--wheat{% endif %}">{{ p.etiquette | escape }}</span>{% endif %}</figure>
             <div class="bread-body">
-              <h3>Le Doré de Froment <small>au levain</small></h3>
-              <p class="ingredients">Farine bio de froment T70, levain naturel, eau, sel.</p>
+              <h3>{{ p.nom | escape }}{% if p.precision %} <small>{{ p.precision | escape }}</small>{% endif %}</h3>
+              <p class="ingredients">{{ p.ingredients | escape }}</p>
               <div class="sizes">
-                <div class="size" data-size="600 g" data-price="3"><span class="label">600 g</span><span class="price">3 €</span></div>
-                <div class="size" data-size="900 g" data-price="4.5"><span class="label">900 g</span><span class="price">4,50 €</span></div>
+                {%- for f in p.formats %}
+                <div class="size" data-size="{{ f.libelle | escape }}" data-price="{{ f.prix }}"><span class="label">{{ f.libelle | escape }}</span><span class="price">{% include v2/prix.html prix=f.prix %}</span></div>
+                {%- endfor %}
               </div>
             </div>
           </article>
-
-          <article class="bread reveal">
-            <figure><img src="img/p-levure.jpg" alt="Le Doré de froment à la levure" loading="lazy" width="310" height="207"></figure>
-            <div class="bread-body">
-              <h3>Le Doré de Froment <small>à la levure</small></h3>
-              <p class="ingredients">Farine bio de froment T70, levure, eau, sel.</p>
-              <div class="sizes">
-                <div class="size" data-size="600 g" data-price="3"><span class="label">600 g</span><span class="price">3 €</span></div>
-                <div class="size" data-size="900 g" data-price="4.5"><span class="label">900 g</span><span class="price">4,50 €</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="bread reveal">
-            <figure><img src="img/p-epeautre.jpg" alt="Le Demi-gris d'épeautre" loading="lazy" width="310" height="207"><span class="tag">Au levain</span></figure>
-            <div class="bread-body">
-              <h3>Le Demi-Gris d'Épeautre</h3>
-              <p class="ingredients">Farine bio d'épeautre T80, levain naturel, eau, sel.</p>
-              <div class="sizes">
-                <div class="size" data-size="600 g" data-price="3.5"><span class="label">600 g</span><span class="price">3,50 €</span></div>
-                <div class="size" data-size="900 g" data-price="5"><span class="label">900 g</span><span class="price">5 €</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="bread reveal">
-            <figure><img src="img/p-seigle.jpg" alt="Le Gris de seigle" loading="lazy" width="310" height="207"><span class="tag">Au levain</span></figure>
-            <div class="bread-body">
-              <h3>Le Gris de Seigle</h3>
-              <p class="ingredients">Farine bio de seigle T80, levain naturel, eau, sel.</p>
-              <div class="sizes">
-                <div class="size" data-size="600 g" data-price="3.5"><span class="label">600 g</span><span class="price">3,50 €</span></div>
-                <div class="size" data-size="900 g" data-price="5"><span class="label">900 g</span><span class="price">5 €</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="bread reveal">
-            <figure><img src="img/p-multi.jpg" alt="Le Multicéréales" loading="lazy" width="310" height="207"><span class="tag">Au levain</span></figure>
-            <div class="bread-body">
-              <h3>Le Multicéréales</h3>
-              <p class="ingredients">Farine bio de froment T80, farine bio d'épeautre T80, graines de lin et de tournesol, levain naturel, eau, sel.</p>
-              <div class="sizes">
-                <div class="size" data-size="600 g" data-price="4"><span class="label">600 g</span><span class="price">4 €</span></div>
-                <div class="size" data-size="900 g" data-price="5.5"><span class="label">900 g</span><span class="price">5,50 €</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="bread reveal">
-            <figure><img src="img/p-gourmand.jpg" alt="Le Seigle gourmand aux noix et fruits secs" loading="lazy" width="310" height="207"><span class="tag tag--wheat">Noix &amp; fruits secs</span></figure>
-            <div class="bread-body">
-              <h3>Le Seigle Gourmand</h3>
-              <p class="ingredients">Farine bio de seigle T80, noix et fruits secs, levain naturel, eau, sel.</p>
-              <div class="sizes">
-                <div class="size" data-size="600 g" data-price="6.5"><span class="label">600 g</span><span class="price">6,50 €</span></div>
-                <div class="size" data-size="900 g" data-price="9.5"><span class="label">900 g</span><span class="price">9,50 €</span></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="bread reveal">
-            <figure><img src="img/brioches.jpg" alt="Des brioches dorées sur le plan de travail" loading="lazy" width="310" height="271" style="object-position:50% 70%"><span class="tag tag--wheat">Samedi matin uniquement</span></figure>
-            <div class="bread-body">
-              <h3>Les Brioches</h3>
-              <p class="ingredients">Farine bio de froment T60, levure, eau, sel, beurre, lait, sucre, œufs.</p>
-              <div class="sizes">
-                <div class="size" data-size="pièce" data-price="1.5"><span class="label">La pièce</span><span class="price">1,50 €</span></div>
-              </div>
-            </div>
-          </article>
+          {%- endfor %}
 
           <div class="bread-cta reveal">
-            <span class="hand" style="font-size:1.6rem">Il y a bien sûr toujours du pain en plus&nbsp;!</span>
-            <h3>Commander, c'est limiter le gaspillage.</h3>
-            <p>Réservez vos pains au moins 24h à l'avance pour le vendredi ou le samedi&nbsp;: ils vous attendent au comptoir, au marché ou dans l'un des dépôts.</p>
+            <span class="hand" style="font-size:1.6rem">{% include v2/t.html s=a.pains_encart_accroche %}</span>
+            <h3>{% include v2/t.html s=a.pains_encart_titre %}</h3>
+            <p>{% include v2/t.html s=a.pains_encart_texte %}</p>
             <a class="btn" href="#commander">Passer commande</a>
           </div>
         </div>
@@ -232,16 +147,19 @@
             <span class="eyebrow">Quand &amp; où</span>
             <h2>Horaires &amp; retrait</h2>
           </div>
-          <span class="status" data-statut><span class="dot"></span><span class="txt">Vendredi 16h–20h · Samedi matin</span></span>
+          <span class="status" data-statut><span class="dot"></span><span class="txt">Vendredi {{ r.vendredi.debut }}–{{ r.vendredi.fin }} · Samedi matin</span></span>
         </div>
 
+{% assign mois = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}{% assign m_deb = r.samedi_marche.debut_mois | default: 4 %}{% assign m_fin = r.samedi_marche.fin_mois | default: 10 %}{% assign h_deb = m_fin | modulo: 12 %}{% assign h_fin = m_deb | plus: 10 | modulo: 12 %}
         <div class="schedule">
           <article class="day reveal" data-jour="5">
             <h3>Vendredi</h3>
             <div class="slot">
-              <span class="time">16h – 20h</span>
-              <span class="what"><small>Atelier &amp; dépôts</small>Self-service au comptoir de l'atelier, et dépôts à Fays, Ferrières et Werbomont.
-                <span class="depots"><span>Fays</span><span>Ferrières</span><span>Werbomont</span></span>
+              <span class="time">{{ r.vendredi.debut }} – {{ r.vendredi.fin }}</span>
+              <span class="what"><small>Atelier &amp; dépôts</small>{% include v2/t.html s=r.vendredi.texte %}
+                {%- if r.vendredi.depots.size > 0 %}
+                <span class="depots">{% for d in r.vendredi.depots %}<span>{{ d | escape }}</span>{% endfor %}</span>
+                {%- endif %}
               </span>
             </div>
           </article>
@@ -249,12 +167,12 @@
           <article class="day reveal" data-jour="6">
             <h3>Samedi</h3>
             <div class="slot" data-saison="hiver">
-              <span class="time">8h30 – 12h30</span>
-              <span class="what"><small>Novembre → mars <span class="season-badge" hidden>en ce moment</span></small>Vente à l'atelier, puis self-service l'après-midi.</span>
+              <span class="time">{{ r.samedi_atelier.debut }} – {{ r.samedi_atelier.fin }}</span>
+              <span class="what"><small>{{ mois[h_deb] | capitalize }} → {{ mois[h_fin] }} <span class="season-badge" hidden>en ce moment</span></small>{% include v2/t.html s=r.samedi_atelier.texte %}</span>
             </div>
             <div class="slot" data-saison="ete">
-              <span class="time">9h – 13h</span>
-              <span class="what"><small>Avril → octobre <span class="season-badge" hidden>en ce moment</span></small>Vente au marché sur la place du village, puis self-service l'après-midi.</span>
+              <span class="time">{{ r.samedi_marche.debut }} – {{ r.samedi_marche.fin }}</span>
+              <span class="what"><small>{% assign i = m_deb | minus: 1 %}{{ mois[i] | capitalize }} → {% assign i = m_fin | minus: 1 %}{{ mois[i] }} <span class="season-badge" hidden>en ce moment</span></small>{% include v2/t.html s=r.samedi_marche.texte %}</span>
             </div>
           </article>
         </div>
@@ -267,7 +185,7 @@
             </li>
             <li class="reveal">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-              <p><strong>Un dépôt près de chez vous&nbsp;?</strong> Pour connaître le point de dépôt le plus proche, ou pour en créer un chez vous, un mail à <a href="mailto:info@painprenelle.be">info@painprenelle.be</a>&nbsp;!</p>
+              <p><strong>Un dépôt près de chez vous&nbsp;?</strong> Pour connaître le point de dépôt le plus proche, ou pour en créer un chez vous, un mail à <a href="mailto:{{ r.email }}">{{ r.email }}</a>&nbsp;!</p>
             </li>
             <li class="reveal">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M9 9h-2M14 9l-2-3h-2"/></svg>
@@ -292,10 +210,10 @@
         <div class="reveal">
           <span class="eyebrow">Qui est Painprenelle&nbsp;?</span>
           <blockquote>
-            Je rêve que mon pain nourrisse les liens entre les habitants, comme tout petit commerce de village le faisait encore il n'y a pas si longtemps…
-            <cite>Caroline, votre boulangère</cite>
+            {% include v2/t.html s=a.citation %}
+            <cite>{% include v2/t.html s=a.citation_auteur %}</cite>
           </blockquote>
-          <p class="lead">Boulangère depuis 2015, formée par la pratique et la parlotte auprès de boulangers et de boulangères dont elle appréciait le pain et les qualités humaines. Farines moulues sur meule de pierre, levain nourri chaque jour, four chauffé au bois&nbsp;: découvrez comment naît votre pain.</p>
+          <p class="lead">{% include v2/t.html s=a.histoire_resume %}</p>
           <a class="btn btn--ghost" href="presentation.html">
             Lire notre histoire
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -310,7 +228,7 @@
         <div class="order-intro reveal">
           <span class="eyebrow">Commander</span>
           <h2>Pour passer commande</h2>
-          <p class="lead">Soit par mail via le formulaire ci-contre en précisant bien votre nom, prénom et les pains souhaités.</p>
+          <p class="lead">{% include v2/t.html s=a.commande_intro %}</p>
           <ul class="info-list">
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -354,46 +272,7 @@
 
   </main>
 
-  <!-- ============ PIED DE PAGE ============ -->
-  <footer class="site-footer" id="contact">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">
-            <img src="img/favicon.png" alt="" width="64" height="64">
-            <span>Painprenelle</span>
-          </div>
-          <p>Pain au levain, farines bio et belges, cuit au feu de bois. Fabriqué avec le cœur et les mains à Mormont.</p>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li>Caroline Baltus</li>
-            <li><a href="mailto:info@painprenelle.be">info@painprenelle.be</a></li>
-            <li><a class="social" href="https://www.instagram.com/painprenelle.be/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-              @painprenelle.be</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Adresse</h4>
-          <address>Rue Haute 5/A<br>6997 Mormont (Erezée)<br>Belgique</address>
-        </div>
-        <div>
-          <h4>Horaires</h4>
-          <ul>
-            <li>Vendredi · 16h–20h</li>
-            <li>Samedi · matin</li>
-            <li><a href="#horaires">Détails &amp; dépôts</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-annee>2026</span> painprenelle.be</span>
-        <span>Illustration&nbsp;: aquarelle Painprenelle</span>
-      </div>
-    </div>
-  </footer>
+{% include v2/footer.html page="accueil" %}
 
   <script src="vendor/jquery.min.js"></script>
   <script src="vendor/formoid.min.js"></script>

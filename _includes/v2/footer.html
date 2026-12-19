@@ -1,0 +1,57 @@
+{% assign r = site.data.reglages %}{% if include.page == "accueil" %}{% assign base = "" %}{% else %}{% assign base = "index.html" %}{% endif %}
+  <footer class="site-footer" id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="img/favicon.png" alt="" width="64" height="64">
+            <span>Painprenelle</span>
+          </div>
+          <p>Pain au levain, farines bio et belges, cuit au feu de bois. Fabriqué avec le cœur et les mains à Mormont.</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Caroline Baltus</li>
+            <li><a href="mailto:{{ r.email }}">{{ r.email }}</a></li>
+            <li><a class="social" href="https://www.instagram.com/{{ r.instagram }}/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              @{{ r.instagram }}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Adresse</h4>
+          <address>{{ r.adresse.rue | escape }}<br>{{ r.adresse.localite | escape }}<br>Belgique</address>
+        </div>
+        <div>
+          <h4>Horaires</h4>
+          <ul>
+            <li>Vendredi · {{ r.vendredi.debut }}–{{ r.vendredi.fin }}</li>
+            <li>Samedi · matin</li>
+            <li><a href="{{ base }}#horaires">Détails &amp; dépôts</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-annee>{{ site.time | date: "%Y" }}</span> painprenelle.be</span>
+        <span>Illustration&nbsp;: aquarelle Painprenelle</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.REGLAGES = {
+      email: {{ r.email | jsonify }},
+      fermeture: {% if r.conges.actif and r.conges.du and r.conges.au %}{
+        du: {{ r.conges.du | date: "%Y-%m-%d" | jsonify }},
+        au: {{ r.conges.au | date: "%Y-%m-%d" | jsonify }},
+        message: {{ r.conges.message | jsonify }}
+      }{% else %}null{% endif %},
+      vendredi: { debut: {{ r.vendredi.debut | jsonify }}, fin: {{ r.vendredi.fin | jsonify }} },
+      samediAtelier: { debut: {{ r.samedi_atelier.debut | jsonify }}, fin: {{ r.samedi_atelier.fin | jsonify }} },
+      marche: {
+        debut: {{ r.samedi_marche.debut | jsonify }}, fin: {{ r.samedi_marche.fin | jsonify }},
+        debutMois: {{ r.samedi_marche.debut_mois | default: 4 }}, finMois: {{ r.samedi_marche.fin_mois | default: 10 }}
+      }
+    };
+  </script>

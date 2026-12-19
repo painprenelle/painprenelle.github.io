@@ -1,0 +1,182 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# Administration du site Painprenelle : https://www.painprenelle.be/v2/admin/
+# Chaque « Enregistrer » crée un commit sur master ; GitHub Pages republie le
+# site en 1 à 2 minutes.
+
+backend:
+  name: github
+  repo: painprenelle/painprenelle.github.io
+  branch: master
+  commit_messages:
+    update: "CMS : mise à jour de {{collection}} « {{slug}} »"
+    uploadMedia: "CMS : ajout de l'image {{path}}"
+    deleteMedia: "CMS : suppression de l'image {{path}}"
+  # Pour « Se connecter avec GitHub » (sans jeton), déployer Sveltia CMS
+  # Authenticator sur Cloudflare Workers puis décommenter :
+  # base_url: https://sveltia-cms-auth.VOTRE-COMPTE.workers.dev
+
+site_url: https://www.painprenelle.be/v2/
+display_url: https://www.painprenelle.be/v2/
+logo_url: /v2/img/favicon.png
+
+media_folder: /v2/img/uploads
+public_folder: /v2/img/uploads
+
+output:
+  omit_empty_optional_fields: true
+  yaml:
+    # Toujours entre guillemets : évite que GitHub Pages lise « 16:00 » ou
+    # « 2026-10-19 » comme autre chose que du texte.
+    quote: double
+
+collections:
+  # ------------------------------------------------------------------ #
+  - name: reglages
+    label: Congés, horaires & contact
+    icon: event
+    files:
+      - name: reglages
+        label: Congés, horaires & contact
+        file: _data/reglages.yml
+        fields:
+          - label: Congés
+            name: conges
+            widget: object
+            hint: Le bandeau « Congés » s'affiche sur tout le site jusqu'au dernier jour inclus, puis disparaît tout seul.
+            fields:
+              - { label: Afficher les congés, name: actif, widget: boolean, default: false }
+              - { label: Du, name: du, widget: datetime, type: date, input_timezone: utc, required: false }
+              - { label: Au (inclus), name: au, widget: datetime, type: date, input_timezone: utc, required: false }
+              - { label: Message du bandeau, name: message, widget: text, required: false }
+
+          - label: Vendredi
+            name: vendredi
+            widget: object
+            fields:
+              - &heure_debut { label: Début, name: debut, widget: string, pattern: ['^\d{1,2}h(\d{2})?$', "Écrire l'heure comme 16h ou 8h30"] }
+              - &heure_fin { label: Fin, name: fin, widget: string, pattern: ['^\d{1,2}h(\d{2})?$', "Écrire l'heure comme 20h ou 12h30"] }
+              - { label: Texte, name: texte, widget: text }
+              - { label: Dépôts, name: depots, widget: list, hint: "Un lieu par ligne (ex. Fays)", required: false }
+
+          - label: Samedi, vente à l'atelier (hors saison du marché)
+            name: samedi_atelier
+            widget: object
+            fields:
+              - *heure_debut
+              - *heure_fin
+              - { label: Texte, name: texte, widget: text }
+
+          - label: Samedi, marché (saison)
+            name: samedi_marche
+            widget: object
+            fields:
+              - *heure_debut
+              - *heure_fin
+              - { label: Texte, name: texte, widget: text }
+              - label: Premier mois du marché
+                name: debut_mois
+                widget: select
+                options:
+                  - { label: janvier, value: 1 }
+                  - { label: février, value: 2 }
+                  - { label: mars, value: 3 }
+                  - { label: avril, value: 4 }
+                  - { label: mai, value: 5 }
+                  - { label: juin, value: 6 }
+                  - { label: juillet, value: 7 }
+                  - { label: août, value: 8 }
+                  - { label: septembre, value: 9 }
+                  - { label: octobre, value: 10 }
+                  - { label: novembre, value: 11 }
+                  - { label: décembre, value: 12 }
+              - label: Dernier mois du marché
+                name: fin_mois
+                widget: select
+                options:
+                  - { label: janvier, value: 1 }
+                  - { label: février, value: 2 }
+                  - { label: mars, value: 3 }
+                  - { label: avril, value: 4 }
+                  - { label: mai, value: 5 }
+                  - { label: juin, value: 6 }
+                  - { label: juillet, value: 7 }
+                  - { label: août, value: 8 }
+                  - { label: septembre, value: 9 }
+                  - { label: octobre, value: 10 }
+                  - { label: novembre, value: 11 }
+                  - { label: décembre, value: 12 }
+
+          - { label: Email de contact, name: email, widget: string, type: email }
+          - { label: Compte Instagram (sans @), name: instagram, widget: string }
+          - label: Adresse
+            name: adresse
+            widget: object
+            fields:
+              - { label: Rue, name: rue, widget: string }
+              - { label: Code postal et localité, name: localite, widget: string }
+
+  # ------------------------------------------------------------------ #
+  - name: pains
+    label: Nos pains
+    icon: bakery_dining
+    files:
+      - name: pains
+        label: Nos pains & prix
+        file: _data/pains.yml
+        fields:
+          - label: Pains
+            name: liste
+            label_singular: pain
+            widget: list
+            hint: Glisser-déposer pour changer l'ordre d'affichage.
+            summary: "{{fields.nom}} {{fields.precision}}"
+            fields:
+              - { label: Nom, name: nom, widget: string }
+              - { label: Précision (petit texte après le nom), name: precision, widget: string, required: false, hint: "ex. au levain" }
+              - { label: Ingrédients, name: ingredients, widget: text }
+              - { label: Photo, name: photo, widget: image, hint: "Format paysage, environ 600 × 400 px" }
+              - { label: Description de la photo (pour les malvoyants), name: photo_description, widget: string, required: false }
+              - label: Cadrage de la photo
+                name: photo_cadrage
+                widget: select
+                required: false
+                options: [{ label: Haut, value: haut }, { label: Centre, value: centre }, { label: Bas, value: bas }]
+              - { label: Étiquette sur la photo, name: etiquette, widget: string, required: false, hint: "ex. Au levain, Samedi matin uniquement" }
+              - label: Couleur de l'étiquette
+                name: etiquette_couleur
+                widget: select
+                required: false
+                default: vert
+                options: [{ label: Vert, value: vert }, { label: Blé, value: ble }]
+              - label: Formats & prix
+                name: formats
+                label_singular: format
+                widget: list
+                summary: "{{fields.libelle}} · {{fields.prix}} €"
+                fields:
+                  - { label: Format, name: libelle, widget: string, hint: "ex. 600 g, La pièce" }
+                  - { label: Prix (€), name: prix, widget: number, value_type: float, min: 0, step: 0.1 }
+              - { label: Masquer temporairement, name: masquer, widget: boolean, default: false, required: false }
+
+  # ------------------------------------------------------------------ #
+  - name: textes
+    label: Textes de la page d'accueil
+    icon: article
+    files:
+      - name: accueil
+        label: Page d'accueil
+        file: _data/accueil.yml
+        fields:
+          - { label: Sur-titre, name: sur_titre, widget: string }
+          - { label: Grand titre, name: titre, widget: string, hint: "Mettre *entre astérisques* les mots à afficher en italique." }
+          - { label: Introduction, name: intro, widget: text }
+          - { label: Petite note sur la photo, name: note_photo, widget: string, required: false }
+          - { label: "Nos pains : introduction", name: pains_intro, widget: text }
+          - { label: "Encart commande : phrase manuscrite", name: pains_encart_accroche, widget: string }
+          - { label: "Encart commande : titre", name: pains_encart_titre, widget: string }
+          - { label: "Encart commande : texte", name: pains_encart_texte, widget: text }
+          - { label: Citation, name: citation, widget: text }
+          - { label: Auteur de la citation, name: citation_auteur, widget: string }
+          - { label: "Qui est Painprenelle ? (résumé)", name: histoire_resume, widget: text }
+          - { label: "Commander : introduction", name: commande_intro, widget: text }

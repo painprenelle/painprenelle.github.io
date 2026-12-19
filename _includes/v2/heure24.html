@@ -1,0 +1,1 @@
+{% assign _h = include.h | split: "h" %}{{ _h[0] | prepend: "0" | slice: -2, 2 }}:{% if _h[1] %}{{ _h[1] }}{% else %}00{% endif %}

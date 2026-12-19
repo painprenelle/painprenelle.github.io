@@ -1,31 +1,27 @@
 /* ==========================================================================
    Painprenelle — v2
    --------------------------------------------------------------------------
-   RÉGLAGES — c'est le seul endroit à modifier pour les congés et les
-   horaires. Tout le site (bandeau, statut « ouvert / fermé », dates de
-   retrait proposées dans le formulaire) se met à jour automatiquement.
+   Les réglages (congés, horaires, saison du marché, email) ne se modifient
+   plus ici : ils viennent de _data/reglages.yml, modifiable depuis
+   l'administration du site (/v2/admin/). La page les injecte dans
+   window.REGLAGES (voir _includes/v2/footer.html).
    ========================================================================== */
-
-const REGLAGES = {
-  email: "info@painprenelle.be",
-
-  // Prochains congés. Le bandeau s'affiche jusqu'au jour « au » inclus,
-  // puis disparaît tout seul. Mettre fermeture: null s'il n'y en a pas.
-  fermeture: {
-    du: "2026-10-19",
-    au: "2026-10-25",
-    message: "Atelier fermé la semaine du 19 au 25 octobre 2026. Merci pour votre fidélité et à très bientôt !",
-  },
-
-  // Mois (1–12) pendant lesquels le samedi se fait au marché, 9h–13h.
-  // Le reste de l'année : vente à l'atelier, 8h30–12h30.
-  marche: { debutMois: 4, finMois: 10 },
-};
-
-/* ========================================================================== */
 
 (() => {
   "use strict";
+
+  const REGLAGES = window.REGLAGES || {};
+  // « 8h30 » → 8.5
+  const heure = (t, defaut) => {
+    const m = /^(\d{1,2})h(\d{2})?$/.exec(String(t || "").trim());
+    return m ? Number(m[1]) + Number(m[2] || 0) / 60 : defaut;
+  };
+  const VENDREDI = { debut: heure(REGLAGES.vendredi?.debut, 16), fin: heure(REGLAGES.vendredi?.fin, 20) };
+  const ATELIER = { debut: heure(REGLAGES.samediAtelier?.debut, 8.5), fin: heure(REGLAGES.samediAtelier?.fin, 12.5) };
+  const MARCHE = {
+    debut: heure(REGLAGES.marche?.debut, 9), fin: heure(REGLAGES.marche?.fin, 13),
+    debutMois: Number(REGLAGES.marche?.debutMois) || 4, finMois: Number(REGLAGES.marche?.finMois) || 10,
+  };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -41,24 +37,26 @@ const REGLAGES = {
   /* ---------- Calendrier ---------- */
 
   const parseJour = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-  const ferme = REGLAGES.fermeture;
+  const ferme = REGLAGES.fermeture || null;
   const fermeDu = ferme && parseJour(ferme.du);
   const fermeAu = ferme && new Date(parseJour(ferme.au).getTime() + 86400000 - 1);
   const estEnConge = (d) => !!ferme && d >= fermeDu && d <= fermeAu;
   const estSaisonMarche = (d) => {
     const m = d.getMonth() + 1;
-    return m >= REGLAGES.marche.debutMois && m <= REGLAGES.marche.finMois;
+    return MARCHE.debutMois <= MARCHE.finMois
+      ? m >= MARCHE.debutMois && m <= MARCHE.finMois
+      : m >= MARCHE.debutMois || m <= MARCHE.finMois;
   };
 
   // Créneau de vente d'un jour donné, ou null.
   function creneau(d) {
     if (d.getDay() === 5) {
-      return { debut: 16, fin: 20, lieu: "Atelier (self-service au comptoir) et dépôts" };
+      return { debut: VENDREDI.debut, fin: VENDREDI.fin };
     }
     if (d.getDay() === 6) {
       return estSaisonMarche(d)
-        ? { debut: 9, fin: 13, lieu: "Marché, place du village" }
-        : { debut: 8.5, fin: 12.5, lieu: "Vente à l'atelier" };
+        ? { debut: MARCHE.debut, fin: MARCHE.fin }
+        : { debut: ATELIER.debut, fin: ATELIER.fin };
     }
     return null;
   }
@@ -82,7 +80,8 @@ const REGLAGES = {
   const now = new Date();
   const annonce = $("[data-annonce]");
   if (annonce && ferme && now <= fermeAu) {
-    annonce.innerHTML = `<strong>Congés —</strong> ${ferme.message}`;
+    annonce.innerHTML = "<strong>Congés —</strong> ";
+    annonce.append(ferme.message || "");
     annonce.hidden = false;
   }
 

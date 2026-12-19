@@ -1,0 +1,29 @@
+# Modifié via l'administration du site : https://www.painprenelle.be/v2/admin/
+email: "info@painprenelle.be"
+instagram: "painprenelle.be"
+adresse:
+  rue: "Rue Haute 5/A"
+  localite: "6997 Mormont (Erezée)"
+conges:
+  actif: true
+  du: "2026-10-19"
+  au: "2026-10-25"
+  message: "Atelier fermé la semaine du 19 au 25 octobre 2026. Merci pour votre fidélité et à très bientôt !"
+vendredi:
+  debut: "16h"
+  fin: "20h"
+  texte: "Self-service au comptoir de l'atelier, et dépôts à Fays, Ferrières et Werbomont."
+  depots:
+    - "Fays"
+    - "Ferrières"
+    - "Werbomont"
+samedi_atelier:
+  debut: "8h30"
+  fin: "12h30"
+  texte: "Vente à l'atelier, puis self-service l'après-midi."
+samedi_marche:
+  debut: "9h"
+  fin: "13h"
+  texte: "Vente au marché sur la place du village, puis self-service l'après-midi."
+  debut_mois: 4
+  fin_mois: 10

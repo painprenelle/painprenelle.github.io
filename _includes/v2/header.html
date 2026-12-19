@@ -1,0 +1,23 @@
+{% assign r = site.data.reglages %}{% if include.page == "accueil" %}{% assign base = "" %}{% else %}{% assign base = "index.html" %}{% endif %}
+  <a class="sr-only" href="#contenu">Aller au contenu</a>
+
+  <div class="announce" data-annonce hidden role="status"></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Painprenelle, accueil">
+        <img src="img/favicon.png" alt="" width="44" height="44">
+        <span>Painprenelle</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="{{ base }}#pains">Nos pains</a>
+        <a href="{{ base }}#horaires">Horaires & retrait</a>
+        <a href="presentation.html"{% if include.page == "histoire" %} aria-current="page"{% endif %}>Notre histoire</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn--small" href="{{ base }}#commander">Commander</a>
+      </nav>
+    </div>
+  </header>
