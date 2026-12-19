@@ -1,13 +1,7 @@
-# Modifié via l'administration du site : https://www.painprenelle.be/v2/admin/
-email: "info@painprenelle.be"
-instagram: "painprenelle.be"
-adresse:
-  rue: "Rue Haute 5/A"
-  localite: "6997 Mormont (Erezée)"
 conges:
   actif: true
-  du: "2026-10-19"
-  au: "2026-10-25"
+  du: "2026-12-19"
+  au: "2026-10-31"
   message: "Atelier fermé la semaine du 19 au 25 octobre 2026. Merci pour votre fidélité et à très bientôt !"
 vendredi:
   debut: "16h"
@@ -27,3 +21,8 @@ samedi_marche:
   texte: "Vente au marché sur la place du village, puis self-service l'après-midi."
   debut_mois: 4
   fin_mois: 10
+email: "info@painprenelle.be"
+instagram: "painprenelle.be"
+adresse:
+  rue: "Rue Haute 5/A"
+  localite: "6997 Mormont (Erezée)"
