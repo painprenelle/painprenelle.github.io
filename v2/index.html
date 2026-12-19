@@ -228,30 +228,27 @@
           <p class="hand" style="font-size:1.6rem;margin-top:24px">Merci pour votre commande&nbsp;!</p>
         </div>
 
-        <div class="order-card reveal" data-form-type="formoid">
-          <form action="https://mobirise.com/" method="POST" class="order-form" data-form-title="Mobirise Form"><input type="hidden" name="email" data-form-email="true" value="h32LR4SasYimcVnc9D68xCf7kAQip5083WXqy44ZEoj+ANc6ijGfFv/d2kMGwDZuTV1bFuZhvciO8g5jrChteZoBgyCCcRReNr/A4GtWeM4c0D+Aby3QXCphDJy9qIFJ">
-            <div hidden="hidden" data-form-alert="" class="alert alert-success">Merci pour votre commande !</div>
-            <div hidden="hidden" data-form-alert-danger="" class="alert alert-danger"></div>
+        <div class="order-card reveal">
+          <form class="order-form" data-commande data-email="{{ r.email | escape }}">
             <div class="field">
-              <label for="name-form1-7">Nom</label>
-              <input type="text" name="name" data-form-field="Name" required="required" id="name-form1-7" autocomplete="name">
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="email-form1-7">Email</label>
-                <input type="email" name="email" data-form-field="Email" required="required" id="email-form1-7" autocomplete="email">
-              </div>
-              <div class="field">
-                <label for="phone-form1-7">Téléphone</label>
-                <input type="tel" name="phone" data-form-field="Phone" id="phone-form1-7" autocomplete="tel">
-              </div>
+              <label for="cmd-nom">Nom et prénom</label>
+              <input type="text" name="nom" id="cmd-nom" required autocomplete="name">
             </div>
             <div class="field">
-              <label for="message-form1-7">Commande {% if a.commande_exemple %}<span class="opt">(exemple&nbsp;: {{ a.commande_exemple | escape }})</span>{% endif %}</label>
-              <textarea name="message" data-form-field="Message" id="message-form1-7" rows="5"></textarea>
+              <label for="cmd-tel">Téléphone <span class="opt">(facultatif)</span></label>
+              <input type="tel" name="telephone" id="cmd-tel" autocomplete="tel">
             </div>
-            <button type="submit" class="btn">Commander</button>
-            <p class="form-note">Vos coordonnées servent uniquement à préparer votre commande. <a href="confidentialite.html">Confidentialité</a></p>
+            <div class="field">
+              <label for="cmd-commande">Commande {% if a.commande_exemple %}<span class="opt">(exemple&nbsp;: {{ a.commande_exemple | escape }})</span>{% endif %}</label>
+              <textarea name="commande" id="cmd-commande" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn">Commander par email</button>
+            <p class="form-note">Votre messagerie s'ouvre avec la commande déjà remplie&nbsp;: il ne reste qu'à l'envoyer. <a href="confidentialite.html">Confidentialité</a></p>
+            <div class="order-sent" data-commande-suite hidden role="status">
+              <p><strong>Votre messagerie s'est ouverte&nbsp;?</strong> Cliquez sur «&nbsp;Envoyer&nbsp;», c'est tout. Merci pour votre commande&nbsp;!</p>
+              <p>Rien ne s'est ouvert&nbsp;? Copiez la commande et envoyez-la à <a href="mailto:{{ r.email }}">{{ r.email }}</a>.</p>
+              <button type="button" class="btn btn--ghost btn--small" data-commande-copier>Copier la commande</button>
+            </div>
           </form>
         </div>
       </div>
@@ -261,8 +258,6 @@
 
 {% include v2/footer.html page="accueil" %}
 
-  <script src="vendor/jquery.min.js"></script>
-  <script src="vendor/formoid.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

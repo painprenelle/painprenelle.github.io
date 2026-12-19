@@ -28,15 +28,15 @@ The pages are now Jekyll templates, so opening `v2/index.html` straight from dis
 | | |
 |---|---|
 | **Visual identity** | Palette taken from the watercolour: cream paper, leaf green, wheat gold. Serif headlines (Fraunces) with a handwritten accent (Caveat). Uses the real workshop photos: kneading, flour, wood fire. |
-| **Order form** | Same as today: Nom, Email, Téléphone, Commande, sent through the same Formoid/Mobirise relay with the same encrypted address token, so orders arrive exactly as before. It's only restyled. (jQuery + `formoid.min.js` are copied into `v2/vendor/` for this.) |
+| **Order form** | Nom, Téléphone, Commande. "Commander par email" opens the customer's mail app with the order pre-filled (no third-party service); a "copy the order" button covers webmail users. |
 | **Live status** | "Ouvert maintenant · jusqu'à 20h" / "Fermé · prochaine vente vendredi à 16h" / "En congé jusqu'au…", plus a highlight on today's card and the current Saturday season. |
 | **One place to edit** | Holidays, hours, season months, depots and email live in `_data/reglages.yml`, editable from the CMS (see below). The holiday banner disappears by itself after the last day off. |
 | **Notre histoire** | All of Caroline's original text is kept (only typos fixed), as a chaptered read with a sticky table of contents. It adds the nutrition figures as small stat cards, a stone mill vs. steel rollers comparison, and the 4 benefits of levain as cards. |
-| **Technical** | Two HTML pages + 1 CSS + 1 JS. Bootstrap and the Mobirise runtime are gone; only jQuery + Formoid are kept for the order form. Images are resized (heaviest 160 KB). It also adds schema.org `Bakery` data for Google, real alt text, keyboard focus styles, reduced-motion support, and pages tested at desktop and 390 px phone width. |
+| **Technical** | Two HTML pages + 1 CSS + 1 JS. Bootstrap, the Mobirise runtime, jQuery and Formoid are all gone. Images are resized (heaviest 160 KB). It also adds schema.org `Bakery` data for Google, real alt text, keyboard focus styles, reduced-motion support, and pages tested at desktop and 390 px phone width. |
 
 ## Decisions for you / Caroline
 
-1. **Order sending.** Unchanged for now (Formoid relay). It's still a dependency on Mobirise's service; replacing it later (e.g. Formspree) would be a small change.
+1. **Order sending.** Done: orders now go by email from the customer's own mail app (see the privacy section below).
 2. **Saturday season.** The old text says "novembre à avril" *and* "avril à octobre". v2 treats **April as market season**. Change `marche.debutMois` if that's wrong.
 3. **"35 ans"** in the bio may be out of date.
 4. **Going live.** Remove the `<meta name="robots" content="noindex">` line from both pages and move `v2/*` to the root, or point links at it. If Mobirise is still used to publish, it would overwrite the root, so decide whether to keep editing in Mobirise or switch to these hand-written files.
@@ -80,4 +80,4 @@ Shared Liquid pieces live in `_includes/v2/` (header, footer, icons, price forma
 - **No third-party requests on page load.** Fonts are self-hosted in `v2/fonts/` (latin + latin-ext, 384 KB). The Google Maps map and the YouTube video (story page, `youtube-nocookie.com`) load only when the visitor clicks.
 - **Legal notice** in the footer: name and enterprise/VAT number BE 0734.938.316 (BCE: Caroline Baltus, sole proprietor, VAT-registered since 2019-10-01). Editable in *Congés & horaires*.
 - **Privacy page** `v2/confidentialite.html`, editable in the CMS (*Confidentialité*), linked from the footer and under the order form.
-- Still open: where Mobirise's form relay processes data (EU or not). If it's outside the EU, say so on the privacy page or switch to an EU form service.
+- **Order form without any third party**: it opens the customer's mail app with the order pre-filled (`mailto:`), with a "copy the order" fallback for webmail users. Formoid/Mobirise (formoid.net, no published operator or privacy policy), jQuery and `v2/vendor/` are gone.

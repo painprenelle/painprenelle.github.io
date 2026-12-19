@@ -5,7 +5,7 @@ texte: |-
 
   ## Votre commande
 
-  Quand vous passez commande, le formulaire nous envoie votre nom, votre email, votre téléphone (facultatif) et votre commande. Le message passe par le service de formulaires de Mobirise avant d'arriver dans notre boîte mail.
+  Le formulaire de commande ne transmet rien par lui-même : il prépare un email que vous envoyez depuis votre propre messagerie. Nous recevons alors votre nom, votre adresse email, votre téléphone (facultatif) et votre commande, sans aucun intermédiaire.
 
   Ces données servent uniquement à préparer votre commande et à vous recontacter à son sujet. Elles ne sont jamais vendues ni utilisées pour de la publicité. Nous les gardons le temps nécessaire au suivi de nos commandes.
 

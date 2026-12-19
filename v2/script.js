@@ -164,6 +164,42 @@
     });
   });
 
+  /* ---------- Commande : prépare un email dans la messagerie du client ---------- */
+
+  const commande = $("[data-commande]");
+  if (commande) {
+    const suite = $("[data-commande-suite]", commande);
+    const copier = $("[data-commande-copier]", commande);
+    const email = commande.dataset.email || REGLAGES.email || "info@painprenelle.be";
+    const preparer = () => {
+      const nom = commande.elements.nom.value.trim();
+      const tel = commande.elements.telephone.value.trim();
+      const texte = commande.elements.commande.value.trim();
+      const sujet = `Commande de ${nom}`;
+      const corps = `Bonjour,\n\nVoici ma commande :\n${texte}\n\nNom : ${nom}${tel ? `\nTéléphone : ${tel}` : ""}\n\nMerci !`;
+      return { sujet, corps };
+    };
+    commande.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!commande.reportValidity()) return;
+      const { sujet, corps } = preparer();
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`;
+      if (suite) suite.hidden = false;
+    });
+    if (copier) {
+      copier.addEventListener("click", async () => {
+        const { sujet, corps } = preparer();
+        const tout = `À : ${email}\nObjet : ${sujet}\n\n${corps}`;
+        try {
+          await navigator.clipboard.writeText(tout);
+          copier.textContent = "Commande copiée ✓";
+        } catch (err) {
+          window.prompt("Copiez ce texte :", tout);
+        }
+      });
+    }
+  }
+
   /* ---------- Vidéo YouTube, chargée seulement au clic ---------- */
 
   $$("[data-video]").forEach((box) => {
