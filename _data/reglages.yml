@@ -1,5 +1,5 @@
 conges:
-  actif: true
+  actif: false
   du: "2026-12-19"
   au: "2026-12-31"
   message: "Atelier fermé la semaine du 19 au 25 octobre 2026. Merci pour votre fidélité et à très bientôt !"
